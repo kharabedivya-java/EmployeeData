@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Form</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .form-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        width: 100%;
+        max-width: 500px;
+        backdrop-filter: blur(10px);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #fafafa;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+        outline: none;
+        border-color: #667eea;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        margin-top: 10px;
+    }
+
+    input[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    input[type="submit"]:active {
+        transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        .form-container {
+            padding: 25px;
+            margin: 10px;
+        }
+
+        h2 {
+            font-size: 24px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="submit"] {
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+    }
+
+    @media (max-width: 400px) {
+        body {
+            padding: 10px;
+        }
+
+        .form-container {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+    }
+
+    /* Animation on load */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-container {
+        animation: fadeInUp 0.6s ease-out;
+    }
+</style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Employee Details</h2>
+        <form action="view.jsp" method="post">
+            <div class="form-group">
+                <label for="Ename">Emp Name:</label>
+                <input type="text" id="Ename" name="Ename" required placeholder="Enter employee name">
+            </div>
+
+            <div class="form-group">
+                <label for="EId">Emp Id:</label>
+                <input type="number" id="EId" name="EId" required placeholder="Enter employee ID">
+            </div>
+
+            <div class="form-group">
+                <label for="ESal">Emp Salary:</label>
+                <input type="number" id="ESal" name="ESal" required placeholder="Enter salary">
+            </div>
+
+            <div class="form-group">
+                <label for="EmpExp">Emp Experience:</label>
+                <input type="number" id="EmpExp" name="EmpExp" required placeholder="Enter years of experience">
+            </div>
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+</body>
+</html>
